@@ -1,33 +1,37 @@
 :root {
-    --background: #080c0a;
-    --background-secondary: #0d1310;
-    --surface: #111914;
-    --surface-hover: #17221b;
-    --text: #f2f7f4;
-    --text-secondary: #9eaca5;
-    --primary: #00ff99;
-    --primary-dark: #00c978;
-    --border: rgba(0, 255, 153, 0.14);
-    --shadow: rgba(0, 0, 0, 0.35);
-    --header: rgba(8, 12, 10, 0.82);
-    --player: rgba(13, 19, 16, 0.94);
-    --radius: 16px;
+    --background: #0b0b0c;
+    --background-secondary: #121214;
+    --surface: #161618;
+    --surface-hover: #202023;
+    --text: #f2f2f2;
+    --text-secondary: #9c9ca1;
+    --primary: #f2f2f2;
+    --primary-dark: #cfcfd4;
+    --border: rgba(242, 242, 242, 0.14);
+    --border-strong: rgba(242, 242, 242, 0.38);
+    --shadow: rgba(0, 0, 0, 0.72);
+    --header: rgba(11, 11, 12, 0.86);
+    --player: rgba(18, 18, 20, 0.94);
+    --smoke: rgba(38, 38, 40, 0.55);
+    --radius: 4px;
     --transition: 0.25s ease;
 }
 
 html[data-theme="light"] {
-    --background: #f3f7f5;
-    --background-secondary: #e8efeb;
+    --background: #f2f2f2;
+    --background-secondary: #e6e6e8;
     --surface: #ffffff;
-    --surface-hover: #f1f7f4;
-    --text: #16211b;
-    --text-secondary: #596860;
-    --primary: #00a864;
-    --primary-dark: #00834e;
-    --border: rgba(0, 130, 82, 0.16);
-    --shadow: rgba(20, 45, 32, 0.1);
-    --header: rgba(243, 247, 245, 0.86);
-    --player: rgba(255, 255, 255, 0.94);
+    --surface-hover: #ebebee;
+    --text: #0b0b0c;
+    --text-secondary: #4e4e52;
+    --primary: #0b0b0c;
+    --primary-dark: #262628;
+    --border: rgba(11, 11, 12, 0.16);
+    --border-strong: rgba(11, 11, 12, 0.4);
+    --shadow: rgba(0, 0, 0, 0.12);
+    --header: rgba(242, 242, 242, 0.88);
+    --player: rgba(255, 255, 255, 0.95);
+    --smoke: rgba(38, 38, 40, 0.08);
 }
 
 * {
@@ -45,9 +49,19 @@ body {
     min-height: 100vh;
     background:
         radial-gradient(
-            circle at 50% 0%,
-            rgba(0, 255, 153, 0.08),
-            transparent 35%
+            ellipse at 20% 0%,
+            var(--smoke),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 85% 25%,
+            rgba(38, 38, 40, 0.32),
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(38, 38, 40, 0.4),
+            transparent 55%
         ),
         var(--background);
     color: var(--text);
@@ -71,16 +85,26 @@ body::before {
     z-index: -1;
     pointer-events: none;
     background-image:
-        linear-gradient(
-            rgba(0, 255, 153, 0.025) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(0, 255, 153, 0.025) 1px,
-            transparent 1px
+        repeating-radial-gradient(
+            circle at 50% 50%,
+            rgba(242, 242, 242, 0.015) 0,
+            rgba(242, 242, 242, 0.015) 1px,
+            transparent 1px,
+            transparent 4px
         );
-    background-size: 50px 50px;
+    box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.85);
+}
+
+html[data-theme="light"] body::before {
+    background-image:
+        repeating-radial-gradient(
+            circle at 50% 50%,
+            rgba(11, 11, 12, 0.015) 0,
+            rgba(11, 11, 12, 0.015) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+    box-shadow: inset 0 0 120px rgba(11, 11, 12, 0.08);
 }
 
 a {
@@ -126,13 +150,16 @@ button {
 
 .logo {
     color: var(--text);
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: -0.5px;
+    font-family: "UnifrakturMaguntia", serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1;
+    text-transform: none;
 }
 
 .logo span {
-    color: var(--primary);
+    color: var(--text-secondary);
 }
 
 .nav-links {
@@ -146,17 +173,22 @@ button {
     display: block;
     padding: 8px 13px;
     color: var(--text-secondary);
-    border-radius: 8px;
-    font-size: 0.9rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
     font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
     transition:
         color var(--transition),
-        background var(--transition);
+        background var(--transition),
+        border-color var(--transition);
 }
 
 .nav-links a:hover {
     color: var(--primary);
     background: var(--surface);
+    border-color: var(--border);
 }
 
 .hero {
@@ -174,28 +206,39 @@ button {
 .hero-tag {
     display: inline-block;
     margin-bottom: 20px;
-    padding: 6px 12px;
+    padding: 6px 14px;
     color: var(--primary);
-    background: rgba(0, 255, 153, 0.07);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    font-size: 0.75rem;
+    background: rgba(38, 38, 40, 0.55);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     text-transform: uppercase;
+}
+
+html[data-theme="light"] .hero-tag {
+    background: rgba(11, 11, 12, 0.06);
 }
 
 .hero h1 {
     margin-bottom: 18px;
     color: var(--text);
-    font-size: clamp(3.5rem, 8vw, 6.5rem);
-    font-weight: 850;
-    letter-spacing: -4px;
-    line-height: 0.95;
+    font-family: "UnifrakturMaguntia", serif;
+    font-size: clamp(3.6rem, 8.5vw, 6.8rem);
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1.08;
+    text-transform: none;
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.85);
+}
+
+html[data-theme="light"] .hero h1 {
+    text-shadow: none;
 }
 
 .hero h1 span {
-    color: var(--primary);
+    color: var(--text-secondary);
 }
 
 .hero-quote {
@@ -223,36 +266,43 @@ button {
     align-items: center;
     justify-content: center;
     min-width: 145px;
-    padding: 11px 20px;
-    border-radius: 9px;
-    font-size: 0.9rem;
+    padding: 11px 22px;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
     font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     transition:
         transform var(--transition),
         background var(--transition),
         color var(--transition),
-        border-color var(--transition);
+        border-color var(--transition),
+        box-shadow var(--transition);
 }
 
 .primary-button {
     background: var(--primary);
-    color: #06110b;
+    color: var(--background);
+    border: 1px solid var(--primary);
 }
 
 .primary-button:hover {
     background: var(--primary-dark);
+    border-color: var(--primary-dark);
     transform: translateY(-3px);
+    box-shadow: 0 10px 28px var(--shadow);
 }
 
 .secondary-button {
     background: var(--surface);
     color: var(--text);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
 }
 
 .secondary-button:hover {
     color: var(--primary);
     border-color: var(--primary);
+    background: var(--surface-hover);
     transform: translateY(-3px);
 }
 
@@ -267,9 +317,9 @@ button {
     position: absolute;
     width: 280px;
     height: 280px;
-    background: rgba(0, 255, 153, 0.12);
+    background: rgba(242, 242, 242, 0.08);
     border-radius: 50%;
-    filter: blur(45px);
+    filter: blur(50px);
 }
 
 .hero-avatar img {
@@ -277,31 +327,66 @@ button {
     width: 280px;
     height: 280px;
     object-fit: cover;
-    border: 1px solid var(--border);
+    filter: grayscale(100%) contrast(1.1);
+    border: 1px solid var(--border-strong);
     border-radius: 50%;
     box-shadow:
-        0 0 0 10px rgba(0, 255, 153, 0.025),
+        0 0 0 10px rgba(242, 242, 242, 0.03),
         0 25px 70px var(--shadow);
     transition:
         transform var(--transition),
-        border-color var(--transition);
+        border-color var(--transition),
+        filter var(--transition);
 }
 
 .hero-avatar img:hover {
     transform: scale(1.03);
     border-color: var(--primary);
+    filter: grayscale(40%) contrast(1.15);
 }
 
 .section {
+    position: relative;
     margin-bottom: 35px;
     padding: 80px 50px;
-    background: var(--surface);
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(38, 38, 40, 0.35),
+            transparent 40%
+        ),
+        var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: 0 20px 60px var(--shadow);
+    box-shadow:
+        inset 0 0 0 1px rgba(242, 242, 242, 0.03),
+        0 20px 60px var(--shadow);
     transition:
         background var(--transition),
         border-color var(--transition);
+}
+
+.section::before,
+.section::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--border-strong);
+    border-style: solid;
+    pointer-events: none;
+}
+
+.section::before {
+    top: 10px;
+    left: 10px;
+    border-width: 1px 0 0 1px;
+}
+
+.section::after {
+    right: 10px;
+    bottom: 10px;
+    border-width: 0 1px 1px 0;
 }
 
 .section-heading {
@@ -312,7 +397,7 @@ button {
 }
 
 .section-heading span {
-    color: var(--primary);
+    color: var(--text-secondary);
     font-family:
         "JetBrains Mono",
         "Courier New",
@@ -323,16 +408,19 @@ button {
 
 .section-heading h2 {
     color: var(--text);
-    font-size: clamp(2rem, 4vw, 2.7rem);
-    letter-spacing: -1px;
-    line-height: 1.2;
+    font-family: "Cinzel", serif;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.25;
+    text-transform: uppercase;
 }
 
 .section-heading::after {
     content: "";
     flex: 1;
     height: 1px;
-    background: var(--border);
+    background: linear-gradient(90deg, var(--border-strong), transparent);
 }
 
 .about-content {
@@ -357,7 +445,7 @@ button {
     padding: 30px;
     background: var(--background-secondary);
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: var(--radius);
     transition:
         transform var(--transition),
         border-color var(--transition);
@@ -382,6 +470,8 @@ button {
 .about-card h3 {
     margin-bottom: 8px;
     color: var(--text);
+    font-family: "Cinzel", serif;
+    letter-spacing: 1px;
 }
 
 .about-card p {
@@ -399,7 +489,7 @@ button {
     padding: 25px;
     background: var(--background-secondary);
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: var(--radius);
     transition:
         transform var(--transition),
         border-color var(--transition),
@@ -415,9 +505,10 @@ button {
 .skill-card h3 {
     margin-bottom: 15px;
     color: var(--text);
-    font-size: 0.85rem;
+    font-family: "Cinzel", serif;
+    font-size: 0.9rem;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
 }
 
@@ -438,7 +529,7 @@ button {
     padding: 30px;
     background: var(--background-secondary);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: var(--radius);
     overflow: hidden;
     transition:
         transform var(--transition),
@@ -454,7 +545,7 @@ button {
 
 .project-number {
     flex-shrink: 0;
-    color: var(--primary);
+    color: var(--text-secondary);
     font-family:
         "JetBrains Mono",
         "Courier New",
@@ -470,18 +561,20 @@ button {
 .project-category {
     display: inline-block;
     margin-bottom: 8px;
-    color: var(--primary);
+    color: var(--text-secondary);
     font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
 }
 
 .project-content h3 {
     margin-bottom: 10px;
     color: var(--text);
-    font-size: 1.5rem;
-    line-height: 1.2;
+    font-family: "Cinzel", serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.8px;
+    line-height: 1.3;
 }
 
 .project-content p {
@@ -502,19 +595,21 @@ button {
     color: var(--text-secondary);
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 5px;
+    border-radius: 2px;
     font-size: 0.7rem;
 }
 
 .project-link {
     color: var(--primary);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
     transition: opacity var(--transition);
 }
 
 .project-link:hover {
-    opacity: 0.7;
+    opacity: 0.65;
 }
 
 .contact-content {
@@ -538,10 +633,12 @@ button {
     padding: 10px 18px;
     background: var(--background-secondary);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius);
     color: var(--text);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
     transition:
         color var(--transition),
         border-color var(--transition),
@@ -567,8 +664,8 @@ button {
     gap: 12px;
     padding: 10px;
     background: var(--player);
-    border: 1px solid var(--border);
-    border-radius: 13px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
     box-shadow: 0 15px 45px var(--shadow);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
@@ -579,7 +676,8 @@ button {
     height: 52px;
     flex-shrink: 0;
     object-fit: cover;
-    border-radius: 8px;
+    filter: grayscale(100%) contrast(1.1);
+    border-radius: 2px;
     border: 1px solid var(--border);
 }
 
@@ -609,15 +707,15 @@ button {
     width: 100%;
     height: 3px;
     overflow: hidden;
-    background: var(--background-secondary);
-    border-radius: 999px;
+    background: var(--surface-hover);
+    border-radius: 0;
 }
 
 .progress-bar {
     width: 0;
     height: 100%;
     background: var(--primary);
-    border-radius: 999px;
+    border-radius: 0;
     transition: width 0.1s linear;
 }
 
@@ -628,8 +726,8 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--border);
-    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
     background: var(--surface);
     color: var(--primary);
     cursor: pointer;
@@ -643,7 +741,7 @@ button {
 .music-button:hover {
     border-color: var(--primary);
     background: var(--surface-hover);
-    transform: scale(1.08);
+    transform: scale(1.06);
 }
 
 .theme-toggle {
@@ -656,8 +754,8 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--border);
-    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
     background: var(--surface);
     color: var(--text);
     cursor: pointer;
@@ -672,9 +770,8 @@ button {
 .theme-toggle:hover {
     color: var(--primary);
     border-color: var(--primary);
-    transform: translateY(-3px) rotate(20deg);
+    transform: translateY(-3px) rotate(12deg);
 }
-
 
 .view-counter {
     position: fixed;
@@ -688,14 +785,14 @@ button {
     background: var(--surface);
     color: var(--text-secondary);
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--radius);
     box-shadow: 0 10px 30px var(--shadow);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
     font-family: "JetBrains Mono", "Courier New", monospace;
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.2px;
+    letter-spacing: 0.4px;
     transition:
         color var(--transition),
         border-color var(--transition),
@@ -718,27 +815,12 @@ button {
     color: var(--text);
 }
 
-@media (max-width: 700px) {
-    .view-counter {
-        right: 14px;
-        bottom: 76px;
-        padding: 7px 10px;
-        font-size: 0.68rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .view-counter {
-        right: 10px;
-        bottom: 68px;
-    }
-}
-
 .footer {
     padding: 35px 20px 120px;
     text-align: center;
     color: var(--text-secondary);
     font-size: 0.8rem;
+    letter-spacing: 0.5px;
 }
 
 ::-webkit-scrollbar {
@@ -750,17 +832,17 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--primary);
-    border-radius: 999px;
+    background: #262628;
+    border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--primary-dark);
+    background: var(--primary);
 }
 
 ::selection {
     background: var(--primary);
-    color: #06110b;
+    color: var(--background);
 }
 
 @media (max-width: 1024px) {
@@ -844,6 +926,10 @@ button {
         gap: 12px;
     }
 
+    .logo {
+        font-size: 1.55rem;
+    }
+
     .nav-links {
         justify-content: center;
         flex-wrap: wrap;
@@ -860,8 +946,9 @@ button {
     }
 
     .hero h1 {
-        font-size: clamp(2.8rem, 12vw, 4.5rem);
-        letter-spacing: -2.5px;
+        font-size: clamp(3rem, 13vw, 4.6rem);
+        letter-spacing: 0.5px;
+        line-height: 1.12;
     }
 
     .hero-quote {
@@ -889,7 +976,9 @@ button {
     }
 
     .section-heading h2 {
-        font-size: clamp(1.7rem, 6vw, 2.2rem);
+        font-size: clamp(1.55rem, 6vw, 2rem);
+        letter-spacing: 1px;
+        line-height: 1.3;
     }
 
     .skills-grid {
@@ -907,7 +996,7 @@ button {
     }
 
     .project-content h3 {
-        font-size: 1.3rem;
+        font-size: 1.2rem;
     }
 
     .music-player {
@@ -924,66 +1013,14 @@ button {
         height: 44px;
     }
 
-    
-.view-counter {
-    position: fixed;
-    right: 25px;
-    bottom: 85px;
-    z-index: 1999;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 12px;
-    background: var(--surface);
-    color: var(--text-secondary);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    box-shadow: 0 10px 30px var(--shadow);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    font-family: "JetBrains Mono", "Courier New", monospace;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-    transition:
-        color var(--transition),
-        border-color var(--transition),
-        background var(--transition),
-        transform var(--transition);
-}
-
-.view-counter:hover {
-    color: var(--text);
-    border-color: var(--primary);
-    transform: translateY(-2px);
-}
-
-.view-counter-icon {
-    color: var(--primary);
-    font-size: 0.65rem;
-}
-
-#views {
-    color: var(--text);
-}
-
-@media (max-width: 700px) {
     .view-counter {
         right: 14px;
-        bottom: 76px;
+        bottom: 134px;
         padding: 7px 10px;
         font-size: 0.68rem;
     }
-}
 
-@media (max-width: 480px) {
-    .view-counter {
-        right: 10px;
-        bottom: 68px;
-    }
-}
-
-.footer {
+    .footer {
         padding: 30px 16px 110px;
     }
 }
@@ -994,8 +1031,9 @@ button {
     }
 
     .hero h1 {
-        font-size: clamp(2.4rem, 13vw, 3.6rem);
-        letter-spacing: -2px;
+        font-size: clamp(2.6rem, 14vw, 3.8rem);
+        letter-spacing: 0.5px;
+        line-height: 1.15;
     }
 
     .hero-tag {
@@ -1015,7 +1053,6 @@ button {
 
     .section {
         padding: 32px 16px;
-        border-radius: 12px;
     }
 
     .about-card {
@@ -1048,66 +1085,12 @@ button {
         font-size: 1.1rem;
     }
 
-    
-.view-counter {
-    position: fixed;
-    right: 25px;
-    bottom: 85px;
-    z-index: 1999;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 12px;
-    background: var(--surface);
-    color: var(--text-secondary);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    box-shadow: 0 10px 30px var(--shadow);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    font-family: "JetBrains Mono", "Courier New", monospace;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-    transition:
-        color var(--transition),
-        border-color var(--transition),
-        background var(--transition),
-        transform var(--transition);
-}
-
-.view-counter:hover {
-    color: var(--text);
-    border-color: var(--primary);
-    transform: translateY(-2px);
-}
-
-.view-counter-icon {
-    color: var(--primary);
-    font-size: 0.65rem;
-}
-
-#views {
-    color: var(--text);
-}
-
-@media (max-width: 700px) {
-    .view-counter {
-        right: 14px;
-        bottom: 76px;
-        padding: 7px 10px;
-        font-size: 0.68rem;
-    }
-}
-
-@media (max-width: 480px) {
     .view-counter {
         right: 10px;
-        bottom: 68px;
+        bottom: 124px;
     }
-}
 
-.footer {
+    .footer {
         padding-bottom: 100px;
         font-size: 0.75rem;
     }
